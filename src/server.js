@@ -19,9 +19,11 @@ import {
 } from "./store.js";
 
 const app = express();
+const allowedOrigin = process.env.VITE_ALLOWED_ORIGIN || "*";
 app.use(express.json());
 app.use((req, res, next) => {
-    res.header("Access-Control-Allow-Origin", import.meta.env.VITE_ALLOWED_ORIGIN);
+    res.header("Access-Control-Allow-Origin", allowedOrigin);
+    if (allowedOrigin !== "*") res.header("Vary", "Origin");
     res.header("Access-Control-Allow-Headers", "Content-Type");
     res.header("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
     if (req.method === "OPTIONS") return res.sendStatus(204);
