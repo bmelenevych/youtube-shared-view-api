@@ -1,0 +1,11 @@
+user:
+- id
+- name
+
+room:
+- id (int)
+- title (string)
+- password (string)
+- host (user)
+- members (user[])
+- viewOnlyMembers (int[]) // Just the ids of users which can only view and cannot interact in the room
